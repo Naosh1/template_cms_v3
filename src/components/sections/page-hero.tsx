@@ -5,6 +5,8 @@ import { ChevronRight, Home } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+
+
 const ease = [0.22, 1, 0.36, 1] as const
 
 type PageHeroProps = {
@@ -43,6 +45,50 @@ export function PageHero({ eyebrow, title, description, image, breadcrumb }: Pag
             'radial-gradient(ellipse 60% 50% at 80% 30%, rgba(80,110,80,0.35), transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(60,90,60,0.3), transparent 60%)',
         }}
       />
+
+      {/* Floating decorative shapes */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <motion.div
+          animate={{ y: [0, -18, 0], x: [0, 12, 0], rotate: [0, 6, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -right-20 top-12 size-56 rounded-full border-2 border-foreground/10 dark:border-foreground/15 sm:size-72"
+        />
+        <motion.div
+          animate={{ y: [0, 20, 0], x: [0, -12, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-12 -left-16 size-48 rounded-full border-2 border-foreground/10 dark:border-foreground/15 sm:size-64"
+        />
+        <motion.div
+          animate={{ rotate: 360, scale: [1, 1.15, 1] }}
+          transition={{
+            rotate: { duration: 24, repeat: Infinity, ease: 'linear' },
+            scale: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="absolute bottom-[18%] right-[8%] text-foreground/20"
+        >
+          <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 2v20M2 12h20" strokeLinecap="round" />
+          </svg>
+        </motion.div>
+        <motion.div
+          animate={{ rotate: 360, y: [0, -8, 0] }}
+          transition={{
+            rotate: { duration: 30, repeat: Infinity, ease: 'linear' },
+            y: { duration: 7, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="absolute left-[8%] top-[20%] size-14 border-2 border-foreground/15"
+        />
+        <motion.span
+          animate={{ y: [0, -12, 0], opacity: [0.3, 1, 0.3] }}
+          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute left-[45%] top-[14%] block size-1 rounded-full bg-foreground/40"
+        />
+        <motion.span
+          animate={{ y: [0, 14, 0], opacity: [0.4, 1, 0.4] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute right-[40%] bottom-[20%] block size-1 rounded-full bg-foreground/40"
+        />
+      </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav aria-label="Fil d'Ariane" className="pt-28 sm:pt-32 lg:pt-36">

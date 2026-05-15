@@ -105,6 +105,97 @@ export function HeroSection() {
         }}
       />
 
+      {/* Floating decorative shapes */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        {/* Large outlined circle - top right */}
+        <motion.div
+          animate={{ y: [0, -20, 0], x: [0, 10, 0], rotate: [0, 8, 0] }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -right-24 top-16 size-72 rounded-full border-2 border-foreground/10 dark:border-foreground/15 sm:size-96"
+        />
+
+        {/* Medium outlined circle - bottom left */}
+        <motion.div
+          animate={{ y: [0, 25, 0], x: [0, -15, 0], rotate: [0, -10, 0] }}
+          transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute -bottom-16 -left-20 size-56 rounded-full border-2 border-foreground/10 dark:border-foreground/15 sm:size-72"
+        />
+
+        {/* Small filled dot - drifting */}
+        <motion.div
+          animate={{ y: [0, -40, 0], x: [0, 30, 0], opacity: [0.4, 0.8, 0.4] }}
+          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute right-[18%] top-[40%] size-2 rounded-full bg-foreground/30"
+        />
+
+        {/* Rotating square outline */}
+        <motion.div
+          animate={{ rotate: 360, y: [0, -10, 0] }}
+          transition={{
+            rotate: { duration: 35, repeat: Infinity, ease: 'linear' },
+            y: { duration: 8, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="absolute left-[6%] top-[18%] size-12 border-2 border-foreground/15 sm:size-16"
+        />
+
+        {/* Small rotating cross/plus */}
+        <motion.div
+          animate={{ rotate: 360, scale: [1, 1.15, 1] }}
+          transition={{
+            rotate: { duration: 22, repeat: Infinity, ease: 'linear' },
+            scale: { duration: 4, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="absolute bottom-[22%] right-[8%] text-foreground/20"
+        >
+          <svg viewBox="0 0 24 24" className="size-10 sm:size-14" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 2v20M2 12h20" strokeLinecap="round" />
+          </svg>
+        </motion.div>
+
+        {/* Drifting horizontal line */}
+        <motion.div
+          animate={{ x: ['-50%', '100%'] }}
+          transition={{ duration: 18, repeat: Infinity, ease: 'linear' }}
+          className="absolute left-0 top-[25%] h-px w-40 bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
+        />
+        <motion.div
+          animate={{ x: ['100%', '-50%'] }}
+          transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+          className="absolute right-0 bottom-[30%] h-px w-48 bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
+        />
+
+        {/* Tiny floating dots */}
+        <motion.span
+          animate={{ y: [0, -14, 0], opacity: [0.3, 1, 0.3] }}
+          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+          className="absolute left-[42%] top-[12%] block size-1 rounded-full bg-foreground/40"
+        />
+        <motion.span
+          animate={{ y: [0, 18, 0], opacity: [0.4, 1, 0.4] }}
+          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+          className="absolute left-[35%] bottom-[18%] block size-1 rounded-full bg-foreground/40"
+        />
+        <motion.span
+          animate={{ y: [0, -10, 0], opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+          className="absolute right-[35%] top-[60%] block size-[5px] rounded-full bg-foreground/20"
+        />
+
+        {/* Triangle outline */}
+        <motion.div
+          animate={{ rotate: -360, y: [0, 12, 0] }}
+          transition={{
+            rotate: { duration: 30, repeat: Infinity, ease: 'linear' },
+            y: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="absolute bottom-[12%] left-[42%] text-foreground/15"
+        >
+          <svg viewBox="0 0 24 24" className="size-10" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <path d="M12 3 22 20 H2 Z" strokeLinejoin="round" />
+          </svg>
+        </motion.div>
+      </div>
+
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 pb-24 pt-28 sm:px-6 sm:pt-32 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:px-8 lg:pb-28 lg:pt-36">
         {/* Left column */}
         <motion.div
