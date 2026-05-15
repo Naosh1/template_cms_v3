@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git clone *)",
+      "Bash(mv \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\.git\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\.claude\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\.cursor\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\.gitignore\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\BLOG-SCHEDULED.md\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\DESIGN-UI-UX.md\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\README.md\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\SEO.md\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\components.json\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\next-env.d.ts\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\next.config.ts\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\package-lock.json\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\package.json\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\postcss.config.mjs\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\public\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\scripts\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\src\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\temp_clone\\\\tsconfig.json\" \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\\" 2>&1)",
+      "PowerShell(Move-Item -Destination \"c:\\\\Users\\\\camil\\\\Desktop\\\\cursor\\\\template_cms_v3\\\\\")",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git branch *)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\camil\\Desktop\\cursor\\template_cms_v3\\temp_clone\\.git",
+      "c:\\Users\\camil\\Desktop\\cursor\\template_cms_v3\\.git"
+    ]
+  }
+}
