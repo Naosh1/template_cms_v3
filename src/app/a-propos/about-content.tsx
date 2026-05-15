@@ -52,7 +52,7 @@ function ValuesTimeline({ values }: { values: any[] }) {
       <motion.div
         aria-hidden
         style={{ height: lineHeight }}
-        className="absolute left-4 top-0 w-px bg-gradient-to-b from-primary via-primary to-sky-500 md:left-1/2 md:-translate-x-1/2"
+        className="absolute left-4 top-0 w-px bg-foreground md:left-1/2 md:-translate-x-1/2"
       />
 
       <ul className="space-y-12 md:space-y-16">
@@ -69,9 +69,8 @@ function ValuesTimeline({ values }: { values: any[] }) {
                 transition={{ duration: 0.4, ease, delay: 0.15 }}
                 className="absolute left-4 top-6 z-10 -translate-x-1/2 md:left-1/2"
               >
-                <span className="relative flex size-9 items-center justify-center rounded-full border border-primary/30 bg-background shadow-[0_0_0_4px_var(--background)]">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-primary/20" />
-                  <Icon className="relative size-4 text-primary" aria-hidden />
+                <span className="relative flex size-9 items-center justify-center rounded-full bg-foreground text-background shadow-[0_0_0_4px_var(--background)]">
+                  <Icon className="relative size-4" aria-hidden />
                 </span>
               </motion.div>
 
@@ -85,20 +84,15 @@ function ValuesTimeline({ values }: { values: any[] }) {
                   isRight ? 'md:ml-[calc(50%+2.5rem)]' : 'md:mr-[calc(50%+2.5rem)]'
                 }`}
               >
-                <div className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-6 shadow-[var(--shadow-sm)] ring-1 ring-foreground/5 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md">
-                  {/* Soft gradient wash on hover */}
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-primary/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
-                  />
+                <div className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                   <div className="relative">
                     <div className="flex items-center gap-3">
-                      <span className="font-display text-[11px] font-bold tracking-[0.2em] text-primary">
+                      <span className="font-serif text-base italic text-foreground/60">
                         0{i + 1}
                       </span>
                       <span className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
                     </div>
-                    <h3 className="mt-3 font-display text-xl leading-tight tracking-[-0.01em] text-foreground">
+                    <h3 className="mt-3 font-serif text-2xl font-normal leading-tight tracking-[-0.01em] text-foreground">
                       {v.title}
                     </h3>
                     <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">

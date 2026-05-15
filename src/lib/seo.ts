@@ -3,7 +3,7 @@ export const siteConfig = {
   url: 'https://www.example.com',
   locale: 'fr_FR',
   description:
-    'Votre entreprise - description courte et percutante de votre activité. Adaptez cette ligne à votre domaine.',
+    'Votre entreprise, description courte et percutante de votre activité. Adaptez cette ligne à votre domaine.',
   ogImage: 'https://www.example.com/og.png',
   twitterHandle: '@votrecompte',
   themeColor: '#6d28d9',

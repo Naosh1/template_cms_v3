@@ -61,7 +61,7 @@ function TestimonialCard({
         </p>
       </blockquote>
       <figcaption className="mt-3 flex items-center gap-2.5 border-t border-border/40 pt-3 shrink-0">
-        <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[11px] font-bold text-primary">
+        <div className="flex size-7 shrink-0 items-center justify-center rounded-full bg-foreground text-[11px] font-bold text-background">
           {testimonial.name.charAt(0)}
         </div>
         <div className="min-w-0 flex-1">

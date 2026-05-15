@@ -38,14 +38,14 @@ export default function CookiePolicyPage() {
 
       <section className="border-b border-border/60">
         <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-          <h1 className="font-display text-3xl tracking-tight text-foreground sm:text-4xl">
-            Politique de cookies
+          <h1 className="font-serif text-5xl font-normal tracking-[-0.015em] text-foreground sm:text-6xl">
+            Politique de <em className="italic text-foreground/90">cookies</em>
           </h1>
           <p className="mt-4 text-sm text-muted-foreground">
             Dernière mise à jour : [JJ/MM/AAAA]
           </p>
 
-          <article className="mt-10 space-y-10 text-sm leading-relaxed text-muted-foreground [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-foreground [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-foreground">
+          <article className="mt-10 space-y-10 text-sm leading-relaxed text-muted-foreground [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-normal [&_h2]:text-foreground [&_h3]:text-sm [&_h3]:font-semibold [&_h3]:text-foreground">
 
             <section className="space-y-3">
               <h2>1. Qu&apos;est-ce qu&apos;un cookie ?</h2>

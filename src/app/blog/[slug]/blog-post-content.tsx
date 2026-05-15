@@ -88,7 +88,7 @@ export default function BlogPostContent({ slug }: { slug: string }) {
     <article className="min-h-screen">
       {/* Cover image */}
       {post.coverImage && (
-        <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[480px] overflow-hidden bg-muted">
+        <div className="relative w-full h-[300px] sm:h-[400px] lg:h-[480px] overflow-hidden bg-muted pt-24 sm:pt-28">
           <Image
             src={post.coverImage}
             alt={post.title}
@@ -97,7 +97,7 @@ export default function BlogPostContent({ slug }: { slug: string }) {
             priority
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
         </div>
       )}
 
@@ -107,7 +107,7 @@ export default function BlogPostContent({ slug }: { slug: string }) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease }}
-          className={post.coverImage ? '-mt-20 relative z-10' : 'pt-16'}
+          className={post.coverImage ? '-mt-20 relative z-10' : 'pt-32 sm:pt-36'}
         >
           {/* Back link */}
           <Link
@@ -142,7 +142,7 @@ export default function BlogPostContent({ slug }: { slug: string }) {
               )}
             </div>
 
-            <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-tight">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.015em] text-foreground leading-[1.02]">
               {post.title}
             </h1>
 
@@ -183,13 +183,13 @@ export default function BlogPostContent({ slug }: { slug: string }) {
             <div className="flex items-center justify-center gap-3 pt-2">
               <Link
                 href="/blog"
-                className="rounded-lg border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
               >
                 Tous les articles
               </Link>
               <Link
                 href="/contact"
-                className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors"
+                className="rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background hover:bg-foreground/85 transition-colors"
               >
                 Nous contacter
               </Link>
@@ -211,7 +211,8 @@ export default function BlogPostContent({ slug }: { slug: string }) {
           margin-top: 2.5rem;
           margin-bottom: 0.75rem;
           color: var(--foreground);
-          font-family: var(--font-display);
+          font-family: var(--font-serif);
+          font-weight: 400;
           line-height: 1.3;
         }
         .blog-content h3 {
@@ -220,7 +221,8 @@ export default function BlogPostContent({ slug }: { slug: string }) {
           margin-top: 2rem;
           margin-bottom: 0.5rem;
           color: var(--foreground);
-          font-family: var(--font-display);
+          font-family: var(--font-serif);
+          font-weight: 400;
           line-height: 1.4;
         }
         .blog-content p {

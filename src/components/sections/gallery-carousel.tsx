@@ -61,10 +61,10 @@ export function GalleryCarousel() {
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="flex items-end justify-between gap-4">
           <div className="space-y-3">
-            <p className="font-display text-xs font-semibold tracking-[0.22em] text-primary uppercase">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
               {gallery.eyebrow}
             </p>
-            <h2 className="font-display text-2xl tracking-tight text-foreground sm:text-3xl">
+            <h2 className="font-serif text-4xl font-normal leading-[1] tracking-[-0.015em] text-foreground sm:text-5xl">
               {gallery.title}
             </h2>
           </div>
@@ -108,7 +108,7 @@ export function GalleryCarousel() {
 
         <div className="mt-6 flex justify-center">
           <div className="h-1 w-32 overflow-hidden rounded-full bg-border">
-            <motion.div className="h-full rounded-full bg-primary/60" style={{ scaleX: progress, transformOrigin: 'left' }} />
+            <motion.div className="h-full rounded-full bg-foreground" style={{ scaleX: progress, transformOrigin: 'left' }} />
           </div>
         </div>
       </div>

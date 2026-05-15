@@ -4,8 +4,10 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 import { CookieConsent } from '@/components/layout/cookie-consent'
+import { CustomCursor } from '@/components/layout/custom-cursor'
 import { FloatingCallButton } from '@/components/floating-call-button'
 import { Footer } from '@/components/layout/footer'
+import { IntroOverlay } from '@/components/layout/intro-overlay'
 import { MarketingBanner } from '@/components/marketing-banner'
 import { MarketingPopup } from '@/components/marketing-popup'
 import { Navbar } from '@/components/layout/navbar'
@@ -36,6 +38,8 @@ export function RootWrapper({ children }: { children: React.ReactNode }) {
       <FloatingCallButton />
       <MarketingPopup />
       <CookieConsent />
+      <CustomCursor />
+      <IntroOverlay />
     </>
   )
 }

@@ -33,11 +33,11 @@ export function StorySection() {
             transition={{ duration: 0.6, ease }}
             className="max-w-xl"
           >
-            <span className="inline-block font-display text-[11px] font-semibold tracking-[0.2em] text-muted-foreground uppercase">
+            <span className="inline-block text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
               {story.eyebrow}
             </span>
 
-            <h2 className="mt-5 font-display text-balance text-[32px] leading-[1.08] tracking-[-0.02em] text-foreground sm:text-[40px] lg:text-[48px]">
+            <h2 className="mt-5 text-balance font-serif text-4xl font-light leading-[1] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[3.5rem]">
               {story.title}
             </h2>
 

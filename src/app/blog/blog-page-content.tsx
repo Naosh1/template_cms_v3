@@ -61,39 +61,47 @@ export default function BlogPageContent({ initialSettings, initialPosts }: Props
   return (
     <div className="min-h-screen">
       {/* Hero */}
-      <section className="relative overflow-hidden min-h-[340px] sm:min-h-[400px] lg:min-h-[440px] flex items-center">
-        {/* Background image */}
-        <div className="absolute inset-0">
-          {settings.heroImage ? (
-            <Image
-              src={settings.heroImage}
-              alt=""
-              fill
-              sizes="100vw"
-              priority
-              className="object-cover"
-            />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-primary/20 via-primary/10 to-background" />
-          )}
-        </div>
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
-
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28 w-full">
+      <section className="relative isolate overflow-hidden bg-[#E8EDE3] dark:bg-[#131713]">
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 opacity-60 dark:opacity-40"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse 60% 50% at 80% 30%, rgba(220,235,210,0.7), transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(180,210,180,0.45), transparent 60%)',
+          }}
+        />
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-10 hidden opacity-50 dark:block"
+          style={{
+            backgroundImage:
+              'radial-gradient(ellipse 60% 50% at 80% 30%, rgba(80,110,80,0.35), transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(60,90,60,0.3), transparent 60%)',
+          }}
+        />
+        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pb-28 lg:pt-36">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease }}
-            className="text-center max-w-3xl mx-auto"
+            className="mx-auto max-w-3xl text-center"
           >
-            <p className="font-display text-xs font-semibold tracking-[0.22em] text-white/70 uppercase mb-4">
+            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-600 dark:text-neutral-400">
               {settings.eyebrow || 'Blog'}
             </p>
-            <h1 className="font-display text-4xl tracking-tight text-white sm:text-5xl lg:text-6xl font-bold">
-              {settings.title || 'Nos dernières actualités'}
+            <h1 className="text-balance font-serif text-5xl font-normal leading-[0.95] tracking-[-0.015em] text-neutral-900 dark:text-neutral-50 sm:text-6xl lg:text-7xl">
+              {(() => {
+                const t = settings.title || 'Nos dernières actualités'
+                const i = t.lastIndexOf(' ')
+                return i === -1 ? (
+                  <em className="italic">{t}</em>
+                ) : (
+                  <>
+                    {t.slice(0, i)} <em className="italic text-neutral-900/90 dark:text-neutral-50/90">{t.slice(i + 1)}</em>
+                  </>
+                )
+              })()}
             </h1>
-            <p className="mt-5 text-lg text-white/70 leading-relaxed sm:text-xl max-w-2xl mx-auto">
+            <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-neutral-700 dark:text-neutral-300 sm:text-lg">
               {settings.description || 'Retrouvez nos conseils, nos projets récents et les tendances du secteur.'}
             </p>
           </motion.div>
@@ -168,7 +176,7 @@ export default function BlogPageContent({ initialSettings, initialPosts }: Props
                       </span>
                     )}
                   </div>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-foreground leading-tight group-hover:text-primary transition-colors">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-normal text-foreground leading-[1.05] transition-colors">
                     {filteredPosts[0].title}
                   </h2>
                   {filteredPosts[0].excerpt && (
@@ -234,7 +242,7 @@ export default function BlogPageContent({ initialSettings, initialPosts }: Props
                         )}
                       </div>
 
-                      <h2 className="font-display text-lg font-semibold text-foreground leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                      <h2 className="font-serif text-xl font-normal text-foreground leading-snug transition-colors line-clamp-2">
                         {post.title}
                       </h2>
 

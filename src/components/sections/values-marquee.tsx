@@ -38,7 +38,7 @@ function ValuesTrack({
   const iconClass =
     variant === 'dark'
       ? 'text-white/30'
-      : 'text-primary/50'
+      : 'text-foreground/40'
   const separatorClass =
     variant === 'dark'
       ? 'text-white/20'

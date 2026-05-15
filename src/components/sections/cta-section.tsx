@@ -5,7 +5,6 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { Button } from '@/components/ui/button'
 import { useContent } from '@/hooks/use-content'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -83,37 +82,51 @@ export function CtaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.55, ease }}
-          className="relative overflow-hidden rounded-[2rem] border border-border/80 bg-white dark:bg-zinc-900 shadow-[var(--shadow-lg)]"
+          className="relative overflow-hidden rounded-[2rem] border border-border bg-card shadow-[var(--shadow-lg)]"
         >
 
           <div className="relative flex items-stretch min-h-[420px] sm:min-h-[460px]">
             {/* Left - Text content */}
             <div className="relative z-10 flex-1 flex flex-col justify-center p-10 sm:p-14 space-y-6">
-              <p className="font-display text-xs font-semibold tracking-[0.22em] text-primary uppercase">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
                 {cta.eyebrow}
               </p>
-              <h2 className="max-w-xl font-display text-balance text-3xl tracking-tight text-foreground sm:text-4xl">
+              <h2 className="max-w-xl text-balance font-serif text-4xl font-light leading-[1.02] tracking-[-0.025em] text-foreground sm:text-5xl">
                 {cta.title}
               </h2>
               <p className="max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {cta.description}
               </p>
-              <Button size="lg" className="group" asChild>
-                <Link href="/contact">
-                  {cta.button}
-                  <ArrowRight className="transition-transform group-hover:translate-x-0.5" />
+              <motion.div
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+                className="w-fit"
+              >
+                <Link
+                  href="/contact"
+                  className="group relative inline-flex w-fit items-center gap-2 overflow-hidden rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background shadow-sm transition-colors hover:bg-foreground/85"
+                >
+                  <span className="relative z-10 flex items-center gap-2">
+                    {cta.button}
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </span>
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-background/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                  />
                 </Link>
-              </Button>
+              </motion.div>
             </div>
 
             {/* Right - Scrolling images, clipped to card */}
             <div className="hidden md:block relative w-[300px] lg:w-[340px] shrink-0 overflow-hidden">
               {/* Fade top */}
-              <div className="pointer-events-none absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-white dark:from-zinc-900 to-transparent z-20" />
+              <div className="pointer-events-none absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-card to-transparent z-20" />
               {/* Fade bottom */}
-              <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-white dark:from-zinc-900 to-transparent z-20" />
+              <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-28 bg-gradient-to-t from-card to-transparent z-20" />
               {/* Fade left, smooth blend into text area */}
-              <div className="pointer-events-none absolute top-0 bottom-0 left-0 w-20 bg-gradient-to-r from-white dark:from-zinc-900 to-transparent z-20" />
+              <div className="pointer-events-none absolute top-0 bottom-0 left-0 w-20 bg-gradient-to-r from-card to-transparent z-20" />
 
               <div className="absolute inset-0 overflow-hidden">
                 <div className="flex gap-3 -rotate-6 translate-x-[10%]" style={{ height: '140%', marginTop: '-20%' }}>
