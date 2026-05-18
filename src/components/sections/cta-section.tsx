@@ -5,7 +5,6 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
-import { FloatingShapes } from '@/components/ui/floating-shapes'
 import { useContent } from '@/hooks/use-content'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -76,9 +75,8 @@ export function CtaSection() {
   const cta = data.cta ?? defaults
 
   return (
-    <section className="relative isolate overflow-hidden">
-      <FloatingShapes variant="minimal" />
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section>
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}

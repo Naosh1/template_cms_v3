@@ -7,7 +7,6 @@ import Link from 'next/link'
 
 import { PageHero } from '@/components/sections/page-hero'
 import { CountUp } from '@/components/ui/count-up'
-import { FloatingShapes } from '@/components/ui/floating-shapes'
 import { useContent } from '@/hooks/use-content'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -91,7 +90,7 @@ function Manifesto({ text }: { text: string }) {
         className="absolute left-8 top-16 hidden h-32 w-px bg-gradient-to-b from-foreground/40 to-transparent lg:block"
       />
 
-      <div className="relative mx-auto max-w-6xl px-4 py-28 sm:px-6 lg:px-12 lg:py-40">
+      <div className="relative mx-auto max-w-7xl px-4 py-28 sm:px-6 lg:px-8 lg:py-40">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -153,61 +152,78 @@ function Manifesto({ text }: { text: string }) {
   )
 }
 
+function MethodCard({ m, i }: { m: { title: string; description: string }; i: number }) {
+  return (
+    <li
+      className="shrink-0 rounded-3xl border border-border bg-card p-7 sm:p-8"
+      style={{ width: 'min(360px, 80vw)' }}
+    >
+      <div className="flex items-baseline justify-between gap-4">
+        <span className="font-serif text-3xl italic text-muted-foreground">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <span className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
+      </div>
+      <h3 className="mt-5 font-serif text-2xl font-light leading-tight tracking-[-0.01em] text-foreground sm:text-3xl">
+        {m.title}
+      </h3>
+      <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{m.description}</p>
+    </li>
+  )
+}
+
 function MethodSection({ method }: { method: { title: string; description: string }[] }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-border/60">
-      <FloatingShapes variant="minimal" />
-      <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
-        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6, ease }}
-            className="lg:sticky lg:top-32 lg:self-start"
-          >
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Notre méthode</p>
-            <h2 className="mt-5 text-balance font-serif text-4xl font-light leading-[1] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[3.5rem]">
-              Une approche en{' '}
-              <em className="font-serif font-semibold italic">quatre temps</em>
-            </h2>
-            <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-muted-foreground">
-              Chaque projet suit la même boussole. Pas de méthode magique : juste de l&apos;écoute, de la rigueur, et beaucoup de respect pour vos contraintes.
-            </p>
-          </motion.div>
+    <section className="border-b border-border/60 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8 lg:pt-32">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.6, ease }}
+          className="mb-14 max-w-2xl"
+        >
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Notre méthode</p>
+          <h2 className="mt-5 text-balance font-serif text-4xl font-light leading-[1] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[3.5rem]">
+            Une approche en{' '}
+            <em className="font-serif font-semibold italic">quatre temps</em>
+          </h2>
+          <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-muted-foreground">
+            Chaque projet suit la même boussole. Pas de méthode magique : juste de l&apos;écoute, de la rigueur, et beaucoup de respect pour vos contraintes.
+          </p>
+        </motion.div>
+      </div>
 
-          <motion.ol
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: '-100px' }}
-            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }}
-            className="border-t border-border"
+      <motion.div
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7, ease }}
+        className="group relative pb-24 lg:pb-32"
+      >
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent sm:w-20" />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent sm:w-20" />
+
+        <div className="flex overflow-hidden">
+          <ul
+            className="flex shrink-0 items-start gap-5 pr-5 animate-marquee-left group-hover:[animation-play-state:paused]"
+            style={{ animationDuration: '45s' }}
           >
             {method.map((m, i) => (
-              <motion.li
-                key={i}
-                variants={{
-                  hidden: { opacity: 0, y: 24 },
-                  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } },
-                }}
-                className="grid grid-cols-[3rem_1fr] items-baseline gap-6 border-b border-border py-8 sm:grid-cols-[4rem_1fr] sm:py-10"
-              >
-                <span className="font-serif text-3xl italic text-muted-foreground sm:text-4xl">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div>
-                  <h3 className="font-serif text-2xl font-light leading-tight tracking-[-0.01em] text-foreground sm:text-3xl">
-                    {m.title}
-                  </h3>
-                  <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                    {m.description}
-                  </p>
-                </div>
-              </motion.li>
+              <MethodCard key={`a-${i}`} m={m} i={i} />
             ))}
-          </motion.ol>
+          </ul>
+          <ul
+            aria-hidden
+            className="flex shrink-0 items-start gap-5 pr-5 animate-marquee-left group-hover:[animation-play-state:paused]"
+            style={{ animationDuration: '45s' }}
+          >
+            {method.map((m, i) => (
+              <MethodCard key={`b-${i}`} m={m} i={i} />
+            ))}
+          </ul>
         </div>
-      </div>
+      </motion.div>
     </section>
   )
 }
@@ -232,7 +248,7 @@ function StatsSection({ stats }: { stats: { value: string; label: string }[] }) 
               }}
               className="flex flex-col gap-2"
             >
-              <span className="font-serif text-6xl font-light leading-none tracking-[-0.04em] sm:text-7xl lg:text-[5.5rem]">
+              <span className="font-serif text-4xl font-light leading-none tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]">
                 <CountUp value={s.value} delay={i * 0.1} />
               </span>
               <span className="text-sm uppercase tracking-[0.15em] text-background/70">
@@ -332,9 +348,8 @@ function TeamGrid({ team }: { team: { src: string; label: string; description?: 
 
 function AboutCta() {
   return (
-    <section className="relative isolate overflow-hidden border-b border-border/60">
-      <FloatingShapes variant="default" />
-      <div className="relative mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+    <section className="border-b border-border/60">
+      <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
         <motion.div
           initial={{ opacity: 0, y: 22 }}
           whileInView={{ opacity: 1, y: 0 }}

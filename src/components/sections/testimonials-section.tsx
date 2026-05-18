@@ -110,7 +110,7 @@ export function TestimonialsSection() {
 
   return (
     <section className="overflow-hidden border-y border-border/60 bg-muted/10">
-      <div className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 lg:px-8 lg:pt-20">
+      <div className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8 lg:pt-20">
         <div className="flex justify-center">
           <div className="inline-flex items-center gap-3 rounded-full border border-border/70 bg-card px-4 py-2 shadow-sm">
             <GoogleLogo />

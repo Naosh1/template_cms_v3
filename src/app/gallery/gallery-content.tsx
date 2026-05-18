@@ -28,7 +28,6 @@ interface Props {
   initialImages: GalleryImage[]
 }
 
-// Aspect ratio variants for masonry feel
 const aspects = ['aspect-[4/5]', 'aspect-[3/4]', 'aspect-[1/1]', 'aspect-[4/3]', 'aspect-[3/2]']
 
 export default function GalleryContent({ initialSettings, initialImages }: Props) {
@@ -58,7 +57,6 @@ export default function GalleryContent({ initialSettings, initialImages }: Props
 
   return (
     <div className="min-h-screen">
-      {/* Editorial side-by-side hero: oversized title + counter */}
       <section className="relative isolate overflow-hidden bg-background">
         <div className="mx-auto max-w-7xl px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pb-16 lg:pt-36">
           <motion.div
@@ -91,15 +89,11 @@ export default function GalleryContent({ initialSettings, initialImages }: Props
                 </p>
               )}
             </div>
-
-            {/* Counter + filter chips */}
-            <div className="flex flex-col gap-5 lg:items-end">
-              <div className="text-right">
-                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Projets</p>
-                <p className="font-serif text-5xl font-light italic text-foreground sm:text-6xl">
-                  {String(images.length).padStart(2, '0')}
-                </p>
-              </div>
+            <div className="text-right">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Projets</p>
+              <p className="font-serif text-5xl font-light italic text-foreground sm:text-6xl">
+                {String(images.length).padStart(2, '0')}
+              </p>
             </div>
           </motion.div>
 
@@ -142,7 +136,6 @@ export default function GalleryContent({ initialSettings, initialImages }: Props
         </div>
       </section>
 
-      {/* Masonry-style grid using CSS columns */}
       <section className="border-t border-border">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           {filtered.length > 0 ? (
@@ -168,9 +161,7 @@ export default function GalleryContent({ initialSettings, initialImages }: Props
                         loading={i < 4 ? 'eager' : 'lazy'}
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                       />
-                      {/* Hover overlay */}
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                      {/* Caption */}
                       <figcaption className="pointer-events-none absolute inset-x-5 bottom-5 translate-y-3 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
                         {image.category && (
                           <p className="text-[10px] uppercase tracking-[0.22em] text-white/70">
@@ -181,7 +172,6 @@ export default function GalleryContent({ initialSettings, initialImages }: Props
                           {image.title}
                         </h3>
                       </figcaption>
-                      {/* Arrow icon */}
                       <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white/90 text-neutral-900 opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:rotate-12">
                         <ArrowUpRight className="size-4" />
                       </span>
@@ -198,7 +188,6 @@ export default function GalleryContent({ initialSettings, initialImages }: Props
         </div>
       </section>
 
-      {/* Lightbox */}
       <AnimatePresence>
         {lightboxIndex !== null && filtered[lightboxIndex] && (
           <motion.div

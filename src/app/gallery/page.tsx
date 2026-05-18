@@ -14,6 +14,21 @@ const defaultSettings = {
   eyebrow: 'Galerie',
 }
 
+const defaultImages = [
+  { _id: 'g1', title: 'Maison Atelier', description: 'Identité visuelle et site vitrine pour un atelier de céramique.', imageUrl: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1200&q=80', category: 'Branding' },
+  { _id: 'g2', title: 'Café Nord', description: 'Refonte complète et carte digitale interactive.', imageUrl: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80', category: 'Restaurant' },
+  { _id: 'g3', title: 'Studio Lumière', description: 'Portfolio photo immersif et booking en ligne.', imageUrl: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1200&q=80', category: 'Portfolio' },
+  { _id: 'g4', title: 'Bureau Vingtième', description: 'Site corporate pour un cabinet d\'architectes.', imageUrl: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1200&q=80', category: 'Architecture' },
+  { _id: 'g5', title: 'Linea SaaS', description: 'Landing page et tableau de bord pour une startup.', imageUrl: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80', category: 'SaaS' },
+  { _id: 'g6', title: 'Floraison', description: 'E-commerce de fleurs avec abonnement.', imageUrl: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80', category: 'E-commerce' },
+  { _id: 'g7', title: 'Maison Roux', description: 'Image de marque pour une maison de couture.', imageUrl: 'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80', category: 'Branding' },
+  { _id: 'g8', title: 'Atelier Mécanique', description: 'Site institutionnel pour un garage de prestige.', imageUrl: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80', category: 'Corporate' },
+  { _id: 'g9', title: 'Hôtel Pacifique', description: 'Site de réservation avec galerie immersive.', imageUrl: 'https://images.unsplash.com/photo-1531973576160-7125cd663d86?auto=format&fit=crop&w=1200&q=80', category: 'Hôtellerie' },
+  { _id: 'g10', title: 'Boutique Origine', description: 'E-shop éthique avec storytelling.', imageUrl: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=80', category: 'E-commerce' },
+  { _id: 'g11', title: 'Galerie Verticale', description: 'Site portfolio pour une galerie d\'art.', imageUrl: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80', category: 'Portfolio' },
+  { _id: 'g12', title: 'Maison Eden', description: 'Application interne pour la gestion d\'un domaine.', imageUrl: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80', category: 'Application' },
+]
+
 export async function generateMetadata(): Promise<Metadata> {
   try {
     await connectDB()
@@ -71,6 +86,10 @@ export default async function GalleryPage() {
     }))
   } catch {
     // Fallback gracieux
+  }
+
+  if (images.length === 0) {
+    images = defaultImages
   }
 
   return <GalleryContent initialSettings={settings as any} initialImages={images as any} />

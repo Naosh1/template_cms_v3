@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { BrandsMarquee } from '@/components/sections/brands-marquee'
 import { CtaSection } from '@/components/sections/cta-section'
 import { FaqSection } from '@/components/sections/faq-section'
 import { HeroSection } from '@/components/sections/hero-section'
@@ -71,6 +72,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <HeroSection />
+      <BrandsMarquee />
       <ServicesPreview />
       <FaqSection />
       <StorySection />

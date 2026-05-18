@@ -58,7 +58,7 @@ export function GalleryCarousel() {
 
   return (
     <section className="border-b border-border/60">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="flex items-end justify-between gap-4">
           <div className="space-y-3">
             <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
