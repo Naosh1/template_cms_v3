@@ -72,9 +72,9 @@ export default function HomePage() {
       />
       <HeroSection />
       <ServicesPreview />
+      <FaqSection />
       <StorySection />
       <TestimonialsSection />
-      <FaqSection />
       <CtaSection />
     </>
   )

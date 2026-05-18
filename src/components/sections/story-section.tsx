@@ -5,6 +5,7 @@ import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { FloatingShapes } from '@/components/ui/floating-shapes'
 import { useContent } from '@/hooks/use-content'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -22,7 +23,8 @@ export function StorySection() {
   const story = data.story ?? defaults
 
   return (
-    <section className="border-b border-border/60 bg-background">
+    <section className="relative isolate overflow-hidden border-b border-border/60 bg-background">
+      <FloatingShapes variant="minimal" />
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-32">
         <div className="grid items-center gap-14 md:grid-cols-2 md:gap-16 lg:gap-24">
           {/* Text */}

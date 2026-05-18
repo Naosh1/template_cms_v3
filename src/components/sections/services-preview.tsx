@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Globe, Palette, Search, ShieldCheck } from 'lucide-react'
 import Link from 'next/link'
 
+import { FloatingShapes } from '@/components/ui/floating-shapes'
 import { SectionTitle } from '@/components/ui/section-title'
 import { SpotlightCard } from '@/components/ui/spotlight-card'
 import { useContent } from '@/hooks/use-content'
@@ -40,7 +41,8 @@ export function ServicesPreview() {
   const services = (data.services ?? defaultServices).slice(0, 4)
 
   return (
-    <section className="border-b border-border/60">
+    <section className="relative isolate overflow-hidden border-b border-border/60">
+      <FloatingShapes variant="minimal" />
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <SectionTitle
           eyebrow="Nos services"

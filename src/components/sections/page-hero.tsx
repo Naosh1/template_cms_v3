@@ -28,24 +28,7 @@ export function PageHero({ eyebrow, title, description, image, breadcrumb }: Pag
   const { lead, tail } = splitTitle(title)
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#E8EDE3] dark:bg-[#131713]">
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 opacity-60 dark:opacity-40"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 60% 50% at 80% 30%, rgba(220,235,210,0.7), transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(180,210,180,0.45), transparent 60%)',
-        }}
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 hidden opacity-50 dark:block"
-        style={{
-          backgroundImage:
-            'radial-gradient(ellipse 60% 50% at 80% 30%, rgba(80,110,80,0.35), transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(60,90,60,0.3), transparent 60%)',
-        }}
-      />
-
+    <section className="relative isolate overflow-hidden bg-background">
       {/* Floating decorative shapes */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <motion.div

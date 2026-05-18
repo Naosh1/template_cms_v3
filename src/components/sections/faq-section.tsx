@@ -5,6 +5,7 @@ import { ArrowUpRight, Plus } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
+import { FloatingShapes } from '@/components/ui/floating-shapes'
 import { useContent } from '@/hooks/use-content'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -65,7 +66,8 @@ export function FaqSection() {
 
   return (
     <section className="relative isolate overflow-hidden border-b border-border/60 bg-muted/30">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      <FloatingShapes variant="default" />
+      <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-20">
           {/* Left: heading + CTA (sticky on desktop) */}
           <motion.div

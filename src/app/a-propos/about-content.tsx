@@ -1,119 +1,388 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { Heart, Lightbulb, Users } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import Image from 'next/image'
-import { useRef } from 'react'
+import Link from 'next/link'
 
-import { CtaSection } from '@/components/sections/cta-section'
 import { PageHero } from '@/components/sections/page-hero'
-import { SectionTitle } from '@/components/ui/section-title'
+import { CountUp } from '@/components/ui/count-up'
+import { FloatingShapes } from '@/components/ui/floating-shapes'
 import { useContent } from '@/hooks/use-content'
 
 const ease = [0.22, 1, 0.36, 1] as const
-const defaultIcons = [Heart, Lightbulb, Users]
 
 const defaults = {
   hero: {
     eyebrow: 'À propos',
     title: 'Une équipe engagée à vos côtés',
-    description: 'Nous croyons que chaque entreprise mérite une présence en ligne à la hauteur de ses ambitions. Depuis notre création, nous accompagnons artisans, PME et indépendants avec des solutions simples, efficaces et soignées.',
+    description:
+      "Nous croyons que chaque entreprise mérite une présence en ligne à la hauteur de ses ambitions. Depuis notre création, nous accompagnons artisans, PME et indépendants avec des solutions simples, efficaces et soignées.",
     image: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1920&q=80',
   },
-  values: [
-    { title: 'Proximité', description: 'Un interlocuteur unique, disponible, qui connaît votre projet sur le bout des doigts.' },
-    { title: 'Clarté', description: 'Pas de jargon inutile. Des explications simples, des livrables concrets.' },
-    { title: 'Sur mesure', description: "Chaque projet est différent. Nous adaptons nos solutions à votre réalité, pas l'inverse." },
+  manifesto:
+    "Faire bien. Faire utile. Faire durable. Avec le respect du temps que vous nous accordez.",
+  method: [
+    { title: 'Écouter', description: "On commence par comprendre. Votre métier, vos clients, vos contraintes. Sans présupposés." },
+    { title: 'Cadrer', description: 'On définit ensemble un périmètre clair, un calendrier réaliste, et des livrables concrets.' },
+    { title: 'Concevoir', description: 'Design, contenu, architecture : on construit la solution avec vous, par itérations.' },
+    { title: 'Accompagner', description: "Une fois livré, on reste à vos côtés. Pour faire évoluer, ajuster, et améliorer ce qui doit l'être." },
   ],
-  gallery: [
-    'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=600&q=80',
-    'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=600&q=80',
+  stats: [
+    { value: '10+', label: "Années d'expérience" },
+    { value: '120', label: 'Projets livrés' },
+    { value: '95%', label: 'Clients satisfaits' },
+    { value: '24h', label: 'Temps de réponse' },
+  ],
+  team: [
+    {
+      src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80',
+      label: 'Atelier',
+      description: 'Le lieu de toutes les itérations, où les idées prennent forme et où chaque détail compte.',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80',
+      label: 'Équipe',
+      description: "Un collectif resserré, complémentaire, et engagé sur la durée à vos côtés.",
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=900&q=80',
+      label: 'Création',
+      description: 'Sessions de design, recherches typographiques, croquis : la genèse de chaque projet.',
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=900&q=80',
+      label: 'Studio',
+      description: "L'environnement de travail pensé pour la concentration, l'échange et la qualité.",
+    },
+    {
+      src: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=900&q=80',
+      label: 'Coulisses',
+      description: 'Les moments informels entre deux sprints : pauses café, discussions, partages.',
+    },
   ],
 }
 
-function ValuesTimeline({ values }: { values: any[] }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 70%', 'end 60%'],
-  })
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%'])
+function Manifesto({ text }: { text: string }) {
+  const words = text.split(' ')
 
   return (
-    <div ref={ref} className="relative mx-auto mt-14 max-w-4xl">
-      {/* Vertical line (background) */}
-      <div
+    <section className="relative overflow-hidden border-b border-border/60 bg-muted/30">
+      {/* Decorative oversized quote */}
+      <motion.span
         aria-hidden
-        className="absolute left-4 top-0 h-full w-px bg-border md:left-1/2 md:-translate-x-1/2"
-      />
-      {/* Vertical line (animated fill) */}
+        initial={{ opacity: 0, y: 20, rotate: -8 }}
+        whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+        viewport={{ once: true, margin: '-120px' }}
+        transition={{ duration: 1, ease }}
+        className="pointer-events-none absolute -left-2 top-12 select-none font-serif text-[14rem] italic leading-none text-foreground/[0.06] sm:text-[20rem] lg:-left-4 lg:top-20 lg:text-[28rem]"
+      >
+        “
+      </motion.span>
+
+      {/* Decorative dotted vertical line */}
       <motion.div
         aria-hidden
-        style={{ height: lineHeight }}
-        className="absolute left-4 top-0 w-px bg-foreground md:left-1/2 md:-translate-x-1/2"
+        initial={{ scaleY: 0 }}
+        whileInView={{ scaleY: 1 }}
+        viewport={{ once: true, margin: '-100px' }}
+        transition={{ duration: 0.9, ease, delay: 0.2 }}
+        style={{ transformOrigin: 'top' }}
+        className="absolute left-8 top-16 hidden h-32 w-px bg-gradient-to-b from-foreground/40 to-transparent lg:block"
       />
 
-      <ul className="space-y-12 md:space-y-16">
-        {values.map((v: any, i: number) => {
-          const Icon = defaultIcons[i] ?? Heart
-          const isRight = i % 2 === 1
-          return (
-            <li key={v.title || i} className="relative">
-              {/* Dot */}
-              <motion.div
-                initial={{ scale: 0, opacity: 0 }}
-                whileInView={{ scale: 1, opacity: 1 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.4, ease, delay: 0.15 }}
-                className="absolute left-4 top-6 z-10 -translate-x-1/2 md:left-1/2"
-              >
-                <span className="relative flex size-9 items-center justify-center rounded-full bg-foreground text-background shadow-[0_0_0_4px_var(--background)]">
-                  <Icon className="relative size-4" aria-hidden />
-                </span>
-              </motion.div>
+      <div className="relative mx-auto max-w-6xl px-4 py-28 sm:px-6 lg:px-12 lg:py-40">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-120px' }}
+          transition={{ duration: 0.6, ease }}
+          className="flex items-center gap-3"
+        >
+          <span className="size-1.5 rounded-full bg-foreground" />
+          <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/80">
+            Manifeste
+          </span>
+          <span className="h-px flex-1 max-w-[80px] bg-gradient-to-r from-foreground/30 to-transparent" />
+        </motion.div>
 
-              {/* Card */}
-              <motion.div
-                initial={{ opacity: 0, x: isRight ? 20 : -20, y: 10 }}
-                whileInView={{ opacity: 1, x: 0, y: 0 }}
-                viewport={{ once: true, margin: '-80px' }}
-                transition={{ duration: 0.55, ease, delay: 0.1 }}
-                className={`ml-14 md:ml-0 md:w-[calc(50%-2.5rem)] ${
-                  isRight ? 'md:ml-[calc(50%+2.5rem)]' : 'md:mr-[calc(50%+2.5rem)]'
-                }`}
+        <motion.p
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-120px' }}
+          variants={{
+            hidden: {},
+            show: { transition: { staggerChildren: 0.06, delayChildren: 0.2 } },
+          }}
+          className="mt-12 max-w-4xl text-balance font-serif text-4xl font-light leading-[1.2] tracking-[-0.02em] text-foreground sm:text-5xl lg:text-[4rem] lg:leading-[1.15]"
+        >
+          {words.map((word, i) => (
+            <motion.span
+              key={i}
+              variants={{
+                hidden: { opacity: 0, y: 22, filter: 'blur(8px)' },
+                show: {
+                  opacity: 1,
+                  y: 0,
+                  filter: 'blur(0px)',
+                  transition: { duration: 0.65, ease },
+                },
+              }}
+              className="inline-block whitespace-pre"
+            >
+              {word}{' '}
+            </motion.span>
+          ))}
+        </motion.p>
+
+        {/* Signature line */}
+        <motion.div
+          initial={{ opacity: 0, x: -12 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: '-120px' }}
+          transition={{ duration: 0.6, ease, delay: 0.5 + words.length * 0.045 }}
+          className="mt-14 flex items-center gap-4"
+        >
+          <span className="h-px w-12 bg-foreground" />
+          <span className="font-serif text-base italic text-foreground/70">
+            L&apos;équipe {/* Replace with siteConfig.name if you want brand attribution */}
+          </span>
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+function MethodSection({ method }: { method: { title: string; description: string }[] }) {
+  return (
+    <section className="relative isolate overflow-hidden border-b border-border/60">
+      <FloatingShapes variant="minimal" />
+      <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.6, ease }}
+            className="lg:sticky lg:top-32 lg:self-start"
+          >
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Notre méthode</p>
+            <h2 className="mt-5 text-balance font-serif text-4xl font-light leading-[1] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[3.5rem]">
+              Une approche en{' '}
+              <em className="font-serif font-semibold italic">quatre temps</em>
+            </h2>
+            <p className="mt-6 max-w-md text-pretty text-base leading-relaxed text-muted-foreground">
+              Chaque projet suit la même boussole. Pas de méthode magique : juste de l&apos;écoute, de la rigueur, et beaucoup de respect pour vos contraintes.
+            </p>
+          </motion.div>
+
+          <motion.ol
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true, margin: '-100px' }}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } } }}
+            className="border-t border-border"
+          >
+            {method.map((m, i) => (
+              <motion.li
+                key={i}
+                variants={{
+                  hidden: { opacity: 0, y: 24 },
+                  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease } },
+                }}
+                className="grid grid-cols-[3rem_1fr] items-baseline gap-6 border-b border-border py-8 sm:grid-cols-[4rem_1fr] sm:py-10"
               >
-                <div className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
-                  <div className="relative">
-                    <div className="flex items-center gap-3">
-                      <span className="font-serif text-base italic text-foreground/60">
-                        0{i + 1}
-                      </span>
-                      <span className="h-px flex-1 bg-gradient-to-r from-border to-transparent" />
-                    </div>
-                    <h3 className="mt-3 font-serif text-2xl font-normal leading-tight tracking-[-0.01em] text-foreground">
-                      {v.title}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
-                      {v.description}
-                    </p>
-                  </div>
+                <span className="font-serif text-3xl italic text-muted-foreground sm:text-4xl">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3 className="font-serif text-2xl font-light leading-tight tracking-[-0.01em] text-foreground sm:text-3xl">
+                    {m.title}
+                  </h3>
+                  <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+                    {m.description}
+                  </p>
                 </div>
-              </motion.div>
-            </li>
-          )
-        })}
-      </ul>
-    </div>
+              </motion.li>
+            ))}
+          </motion.ol>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function StatsSection({ stats }: { stats: { value: string; label: string }[] }) {
+  return (
+    <section className="border-b border-border/60 bg-foreground text-background">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: '-80px' }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
+          className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+        >
+          {stats.map((s, i) => (
+            <motion.div
+              key={i}
+              variants={{
+                hidden: { opacity: 0, y: 20 },
+                show: { opacity: 1, y: 0, transition: { duration: 0.6, ease } },
+              }}
+              className="flex flex-col gap-2"
+            >
+              <span className="font-serif text-6xl font-light leading-none tracking-[-0.04em] sm:text-7xl lg:text-[5.5rem]">
+                <CountUp value={s.value} delay={i * 0.1} />
+              </span>
+              <span className="text-sm uppercase tracking-[0.15em] text-background/70">
+                {s.label}
+              </span>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  )
+}
+
+function TeamCard({ t, i }: { t: { src: string; label: string; description?: string }; i: number }) {
+  const heights = ['h-[28rem] sm:h-[32rem]', 'h-[26rem] sm:h-[30rem] mt-10', 'h-[30rem] sm:h-[34rem]', 'h-[27rem] sm:h-[31rem] mt-6']
+  const heightClass = heights[i % heights.length]
+  return (
+    <li className={`shrink-0 ${heightClass}`} style={{ width: 'min(340px, 80vw)' }}>
+      <figure className="group relative h-full overflow-hidden rounded-3xl bg-muted shadow-[0_20px_50px_-25px_rgba(0,0,0,0.25)]">
+        <Image
+          src={t.src}
+          alt={t.label}
+          fill
+          sizes="340px"
+          loading={i < 2 ? 'eager' : 'lazy'}
+          draggable={false}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+        />
+        <span className="absolute left-5 top-5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold tracking-[0.15em] text-neutral-900 shadow-md backdrop-blur-sm">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent p-5 pt-16">
+          <h3 className="font-serif text-2xl font-light italic text-white">{t.label}</h3>
+          {t.description && (
+            <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-white/85 line-clamp-2">
+              {t.description}
+            </p>
+          )}
+        </div>
+      </figure>
+    </li>
+  )
+}
+
+function TeamGrid({ team }: { team: { src: string; label: string; description?: string }[] }) {
+  return (
+    <section className="border-b border-border/60 overflow-hidden">
+      <div className="mx-auto max-w-7xl px-4 pt-24 sm:px-6 lg:px-8 lg:pt-32">
+        <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">En images</p>
+            <h2 className="mt-4 text-balance font-serif text-4xl font-light leading-[1] tracking-[-0.025em] text-foreground sm:text-5xl">
+              Notre <em className="font-serif font-semibold italic">quotidien</em>
+            </h2>
+          </div>
+          <p className="text-[11px] uppercase tracking-[0.22em] text-muted-foreground">
+            {String(team.length).padStart(2, '0')} instants · défile en continu
+          </p>
+        </div>
+      </div>
+
+      {/* Auto-scrolling marquee (pauses on hover) */}
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
+        transition={{ duration: 0.7, ease }}
+        className="group relative pb-20 lg:pb-28"
+      >
+        {/* Edge fades */}
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent sm:w-20" />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent sm:w-20" />
+
+        <div className="flex overflow-hidden">
+          <ul
+            className="flex shrink-0 items-start gap-5 pr-5 animate-marquee-left group-hover:[animation-play-state:paused]"
+            style={{ animationDuration: '45s' }}
+          >
+            {team.map((t, i) => (
+              <TeamCard key={`a-${i}`} t={t} i={i} />
+            ))}
+          </ul>
+          <ul
+            aria-hidden
+            className="flex shrink-0 items-start gap-5 pr-5 animate-marquee-left group-hover:[animation-play-state:paused]"
+            style={{ animationDuration: '45s' }}
+          >
+            {team.map((t, i) => (
+              <TeamCard key={`b-${i}`} t={t} i={i} />
+            ))}
+          </ul>
+        </div>
+      </motion.div>
+    </section>
+  )
+}
+
+function AboutCta() {
+  return (
+    <section className="relative isolate overflow-hidden border-b border-border/60">
+      <FloatingShapes variant="default" />
+      <div className="relative mx-auto max-w-5xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-80px' }}
+          transition={{ duration: 0.7, ease }}
+          className="text-center"
+        >
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Travaillons ensemble</p>
+          <h2 className="mx-auto mt-6 max-w-3xl text-balance font-serif text-5xl font-light leading-[1] tracking-[-0.025em] text-foreground sm:text-6xl lg:text-[4.5rem]">
+            Une <em className="font-serif font-semibold italic">idée</em> ? Un{' '}
+            <em className="font-serif font-semibold italic">projet</em> ?
+          </h2>
+          <p className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            On en discute autour d&apos;un café (ou par visio). Sans engagement, sans jargon. Juste une vraie conversation.
+          </p>
+          <motion.div
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.96 }}
+            transition={{ type: 'spring', stiffness: 380, damping: 22 }}
+            className="mt-9 inline-block"
+          >
+            <Link
+              href="/contact"
+              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-foreground px-8 py-4 text-sm font-medium text-background shadow-sm transition-colors hover:bg-foreground/85"
+            >
+              <span className="relative z-10 flex items-center gap-2">
+                Démarrer une conversation
+                <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-background/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+              />
+            </Link>
+          </motion.div>
+        </motion.div>
+      </div>
+    </section>
   )
 }
 
 export function AboutContent() {
   const { data } = useContent('about', defaults)
   const hero = data.hero ?? defaults.hero
-  const values = data.values ?? defaults.values
-  const gallery = data.gallery ?? defaults.gallery
+  const manifesto = data.manifesto ?? defaults.manifesto
+  const method = data.method ?? defaults.method
+  const stats = data.stats ?? defaults.stats
+  const team = data.team ?? defaults.team
 
   return (
     <>
@@ -124,42 +393,11 @@ export function AboutContent() {
         image={hero.image}
         breadcrumb="À propos"
       />
-
-      <section className="border-b border-border/60 bg-muted/10">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <SectionTitle eyebrow="Nos valeurs" title="Ce qui nous guide au quotidien" />
-          <ValuesTimeline values={values} />
-        </div>
-      </section>
-
-      <section className="border-b border-border/60">
-        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-          <SectionTitle eyebrow="En images" title="Notre quotidien" />
-          <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-            {gallery.map((src: string, i: number) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45, ease, delay: i * 0.06 }}
-                className="relative aspect-[4/3] overflow-hidden rounded-2xl"
-              >
-                <Image
-                  src={src}
-                  alt=""
-                  fill
-                  sizes="(min-width:768px) 25vw, 50vw"
-                  loading="lazy"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <CtaSection />
+      <Manifesto text={manifesto} />
+      <MethodSection method={method} />
+      <StatsSection stats={stats} />
+      <TeamGrid team={team} />
+      <AboutCta />
     </>
   )
 }

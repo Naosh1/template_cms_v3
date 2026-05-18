@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, X } from 'lucide-react'
 import Image from 'next/image'
 
 interface GalleryImage {
@@ -27,14 +28,29 @@ interface Props {
   initialImages: GalleryImage[]
 }
 
+// Aspect ratio variants for masonry feel
+const aspects = ['aspect-[4/5]', 'aspect-[3/4]', 'aspect-[1/1]', 'aspect-[4/3]', 'aspect-[3/2]']
+
 export default function GalleryContent({ initialSettings, initialImages }: Props) {
   const [settings] = useState<GallerySettings>(initialSettings)
   const [images] = useState<GalleryImage[]>(initialImages)
-  const [lightbox, setLightbox] = useState<GalleryImage | null>(null)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [activeCat, setActiveCat] = useState<string>('all')
+
+  const categories = useMemo(() => {
+    const cats = new Set<string>()
+    images.forEach((img) => img.category && cats.add(img.category))
+    return Array.from(cats)
+  }, [images])
+
+  const filtered = useMemo(
+    () => (activeCat === 'all' ? images : images.filter((i) => i.category === activeCat)),
+    [activeCat, images]
+  )
 
   if (!settings?.enabled) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center">
         <p className="text-muted-foreground">La galerie n&apos;est pas disponible pour le moment.</p>
       </div>
     )
@@ -42,152 +58,206 @@ export default function GalleryContent({ initialSettings, initialImages }: Props
 
   return (
     <div className="min-h-screen">
-      {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-[#E8EDE3] dark:bg-[#131713]">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 opacity-60 dark:opacity-40"
-          style={{
-            backgroundImage:
-              'radial-gradient(ellipse 60% 50% at 80% 30%, rgba(220,235,210,0.7), transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(180,210,180,0.45), transparent 60%)',
-          }}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 hidden opacity-50 dark:block"
-          style={{
-            backgroundImage:
-              'radial-gradient(ellipse 60% 50% at 80% 30%, rgba(80,110,80,0.35), transparent 60%), radial-gradient(ellipse 50% 40% at 10% 90%, rgba(60,90,60,0.3), transparent 60%)',
-          }}
-        />
-        <div className="relative mx-auto max-w-7xl px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pb-28 lg:pt-36">
+      {/* Editorial side-by-side hero: oversized title + counter */}
+      <section className="relative isolate overflow-hidden bg-background">
+        <div className="mx-auto max-w-7xl px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pb-16 lg:pt-36">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="mx-auto max-w-3xl text-center"
+            transition={{ duration: 0.7, ease }}
+            className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between"
           >
-            <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.22em] text-neutral-600 dark:text-neutral-400">
-              {settings.eyebrow || 'Galerie'}
-            </p>
-            <h1 className="text-balance font-serif text-5xl font-normal leading-[0.95] tracking-[-0.015em] text-neutral-900 dark:text-neutral-50 sm:text-6xl lg:text-7xl">
-              {(() => {
-                const t = settings.title || 'Nos réalisations'
-                const i = t.lastIndexOf(' ')
-                return i === -1 ? (
-                  <em className="italic">{t}</em>
-                ) : (
-                  <>
-                    {t.slice(0, i)} <em className="italic text-neutral-900/90 dark:text-neutral-50/90">{t.slice(i + 1)}</em>
-                  </>
-                )
-              })()}
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-neutral-700 dark:text-neutral-300 sm:text-lg">
-              {settings.description || 'Découvrez nos projets récents et laissez-vous inspirer par notre savoir-faire.'}
-            </p>
+            <div className="max-w-3xl">
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">
+                {settings.eyebrow || 'Galerie'}
+              </p>
+              <h1 className="mt-5 text-balance font-serif text-6xl font-light leading-[0.92] tracking-[-0.025em] text-foreground sm:text-7xl lg:text-[7rem]">
+                {(() => {
+                  const t = settings.title || 'Nos réalisations'
+                  const i = t.lastIndexOf(' ')
+                  return i === -1 ? (
+                    <em className="font-serif font-semibold italic">{t}</em>
+                  ) : (
+                    <>
+                      {t.slice(0, i)}{' '}
+                      <em className="font-serif font-semibold italic">{t.slice(i + 1)}</em>
+                    </>
+                  )
+                })()}
+              </h1>
+              {settings.description && (
+                <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">
+                  {settings.description}
+                </p>
+              )}
+            </div>
+
+            {/* Counter + filter chips */}
+            <div className="flex flex-col gap-5 lg:items-end">
+              <div className="text-right">
+                <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-muted-foreground">Projets</p>
+                <p className="font-serif text-5xl font-light italic text-foreground sm:text-6xl">
+                  {String(images.length).padStart(2, '0')}
+                </p>
+              </div>
+            </div>
           </motion.div>
+
+          {categories.length > 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease, delay: 0.15 }}
+              className="mt-10 flex flex-wrap items-center gap-2 border-t border-border pt-6 lg:mt-12"
+            >
+              <button
+                onClick={() => setActiveCat('all')}
+                className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
+                  activeCat === 'all'
+                    ? 'bg-foreground text-background'
+                    : 'border border-border text-foreground hover:bg-muted'
+                }`}
+              >
+                Tous · {images.length}
+              </button>
+              {categories.map((cat) => {
+                const count = images.filter((i) => i.category === cat).length
+                const active = activeCat === cat
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCat(cat)}
+                    className={`rounded-full px-4 py-1.5 text-sm transition-colors ${
+                      active
+                        ? 'bg-foreground text-background'
+                        : 'border border-border text-foreground hover:bg-muted'
+                    }`}
+                  >
+                    {cat} · {count}
+                  </button>
+                )
+              })}
+            </motion.div>
+          )}
         </div>
       </section>
 
-      {/* Gallery Grid */}
-      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        {images.length > 0 ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.4, delay: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          >
-            {images.map((image, i) => (
-              <motion.div
-                key={image._id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease, delay: i * 0.06 }}
-                className="group cursor-pointer"
-                onClick={() => setLightbox(image)}
-              >
-                <div className="rounded-2xl border border-border/50 bg-card overflow-hidden transition-all hover:shadow-lg hover:border-primary/20">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                    <Image
-                      src={image.imageUrl}
-                      alt={image.title}
-                      fill
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-5 space-y-2">
-                    <h3 className="font-serif text-xl font-normal text-foreground transition-colors">
-                      {image.title}
-                    </h3>
-                    {image.description && (
-                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                        {image.description}
-                      </p>
-                    )}
-                    {image.category && (
-                      <span className="inline-block text-xs font-medium text-primary bg-primary/10 px-2.5 py-1 rounded-full">
-                        {image.category}
+      {/* Masonry-style grid using CSS columns */}
+      <section className="border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          {filtered.length > 0 ? (
+            <div className="columns-1 gap-5 sm:columns-2 lg:columns-3">
+              {filtered.map((image, i) => {
+                const aspect = aspects[i % aspects.length]
+                return (
+                  <motion.figure
+                    key={image._id}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: '-60px' }}
+                    transition={{ duration: 0.55, ease, delay: (i % 6) * 0.05 }}
+                    onClick={() => setLightboxIndex(i)}
+                    className="group mb-5 break-inside-avoid cursor-pointer"
+                  >
+                    <div className={`relative ${aspect} overflow-hidden rounded-2xl bg-muted`}>
+                      <Image
+                        src={image.imageUrl}
+                        alt={image.title}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        loading={i < 4 ? 'eager' : 'lazy'}
+                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+                      />
+                      {/* Hover overlay */}
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                      {/* Caption */}
+                      <figcaption className="pointer-events-none absolute inset-x-5 bottom-5 translate-y-3 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+                        {image.category && (
+                          <p className="text-[10px] uppercase tracking-[0.22em] text-white/70">
+                            {image.category}
+                          </p>
+                        )}
+                        <h3 className="mt-1 font-serif text-2xl font-light italic text-white">
+                          {image.title}
+                        </h3>
+                      </figcaption>
+                      {/* Arrow icon */}
+                      <span className="absolute right-4 top-4 grid size-10 place-items-center rounded-full bg-white/90 text-neutral-900 opacity-0 transition-all duration-500 group-hover:opacity-100 group-hover:rotate-12">
+                        <ArrowUpRight className="size-4" />
                       </span>
-                    )}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        ) : (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="text-center py-20"
-          >
-            <p className="text-muted-foreground text-lg font-medium">Aucune image dans la galerie.</p>
-            <p className="text-sm text-muted-foreground/60 mt-2">Revenez bientôt !</p>
-          </motion.div>
-        )}
+                    </div>
+                  </motion.figure>
+                )
+              })}
+            </div>
+          ) : (
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="py-20 text-center">
+              <p className="text-lg font-medium text-muted-foreground">Aucune image dans cette catégorie.</p>
+            </motion.div>
+          )}
+        </div>
       </section>
 
       {/* Lightbox */}
-      {lightbox && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
-          onClick={() => setLightbox(null)}
-        >
+      <AnimatePresence>
+        {lightboxIndex !== null && filtered[lightboxIndex] && (
           <motion.div
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.3, ease }}
-            className="relative max-w-4xl w-full max-h-[85vh] rounded-2xl overflow-hidden bg-card shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/90 backdrop-blur-md p-4"
+            onClick={() => setLightboxIndex(null)}
           >
-            <div className="relative w-full" style={{ maxHeight: '70vh' }}>
-              <img
-                src={lightbox.imageUrl}
-                alt={lightbox.title}
-                loading="lazy"
-                decoding="async"
-                className="w-full h-auto max-h-[70vh] object-contain bg-black"
-              />
-            </div>
-            <div className="p-5">
-              <h3 className="font-serif text-2xl font-normal text-foreground">{lightbox.title}</h3>
-              {lightbox.description && (
-                <p className="text-sm text-muted-foreground mt-1">{lightbox.description}</p>
-              )}
-            </div>
-            <button
-              onClick={() => setLightbox(null)}
-              className="absolute top-3 right-3 size-8 flex items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70 transition-colors"
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ duration: 0.4, ease }}
+              className="relative w-full max-w-5xl"
+              onClick={(e) => e.stopPropagation()}
             >
-              ✕
-            </button>
+              <div className="relative max-h-[80vh] overflow-hidden rounded-2xl bg-black">
+                <img
+                  src={filtered[lightboxIndex].imageUrl}
+                  alt={filtered[lightboxIndex].title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-auto max-h-[80vh] w-full object-contain"
+                />
+              </div>
+              <div className="mt-5 flex items-end justify-between gap-4 px-1">
+                <div>
+                  {filtered[lightboxIndex].category && (
+                    <p className="text-[10px] uppercase tracking-[0.22em] text-white/60">
+                      {filtered[lightboxIndex].category}
+                    </p>
+                  )}
+                  <h3 className="mt-1 font-serif text-2xl font-light italic text-white sm:text-3xl">
+                    {filtered[lightboxIndex].title}
+                  </h3>
+                  {filtered[lightboxIndex].description && (
+                    <p className="mt-1 max-w-xl text-sm text-white/70">
+                      {filtered[lightboxIndex].description}
+                    </p>
+                  )}
+                </div>
+                <p className="text-xs text-white/40">
+                  {String(lightboxIndex + 1).padStart(2, '0')} / {String(filtered.length).padStart(2, '0')}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label="Fermer"
+                className="absolute -top-12 right-0 grid size-9 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+              >
+                <X className="size-4" />
+              </button>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   )
 }
