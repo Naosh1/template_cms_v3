@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 import { BrandsMarquee } from '@/components/sections/brands-marquee'
 import { CtaSection } from '@/components/sections/cta-section'
-import { FaqSection } from '@/components/sections/faq-section'
 import { HeroSection } from '@/components/sections/hero-section'
 import { ServicesPreview } from '@/components/sections/services-preview'
 import { StorySection } from '@/components/sections/story-section'
@@ -74,7 +73,6 @@ export default function HomePage() {
       <HeroSection />
       <BrandsMarquee />
       <ServicesPreview />
-      <FaqSection />
       <StorySection />
       <TestimonialsSection />
       <CtaSection />

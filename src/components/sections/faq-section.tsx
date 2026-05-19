@@ -2,7 +2,6 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
-import Image from 'next/image'
 import { useState } from 'react'
 
 import { useContent } from '@/hooks/use-content'
@@ -61,7 +60,6 @@ export function FaqSection() {
   const faq = data.faq ?? defaults
   const items: { question: string; answer: string }[] = faq.items ?? defaults.items
   const { lead, tail } = splitTitle(faq.title ?? defaults.title)
-  const image = faq.image ?? defaults.image
 
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
@@ -75,25 +73,14 @@ export function FaqSection() {
           transition={{ duration: 0.7, ease }}
           className="overflow-hidden rounded-3xl border border-border bg-background shadow-[0_30px_60px_-25px_rgba(0,0,0,0.12)]"
         >
-          <div className="grid lg:grid-cols-[1fr_1.3fr]">
-            {/* Left: image side — fills column completely */}
-            <div className="relative hidden min-h-[600px] bg-muted/60 lg:block">
-              <Image
-                src={image}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-
-            {/* Right: content + FAQ list */}
-            <div className="flex flex-col p-8 sm:p-10 lg:p-12">
+          <div className="grid lg:grid-cols-[1fr_1.5fr]">
+            {/* Left: title block */}
+            <div className="flex flex-col p-8 sm:p-10 lg:sticky lg:top-0 lg:self-start lg:p-12">
               <span className="inline-flex w-fit items-center rounded-full bg-foreground/5 px-3.5 py-1.5 text-[12px] font-medium text-foreground">
                 {faq.eyebrow ?? defaults.eyebrow}
               </span>
 
-              <h2 className="mt-5 text-balance font-serif text-4xl font-light leading-[1.02] tracking-[-0.025em] text-foreground sm:text-5xl">
+              <h2 className="mt-5 text-balance font-serif text-4xl font-light leading-[1.02] tracking-[-0.025em] text-foreground sm:text-5xl lg:text-[3.25rem]">
                 {lead}{' '}
                 <em className="font-serif font-semibold italic text-foreground/90">{tail}</em>
               </h2>
@@ -101,9 +88,12 @@ export function FaqSection() {
               <p className="mt-5 max-w-md text-pretty text-base leading-relaxed text-muted-foreground">
                 {faq.description ?? defaults.description}
               </p>
+            </div>
 
+            {/* Right: FAQ list */}
+            <div className="flex flex-col border-t border-border p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-12">
               {/* FAQ list — subgrid for perfect alignment */}
-              <ul className="mt-8 grid grid-cols-[2.5rem_1fr_2.5rem] gap-x-4 border-t border-border sm:grid-cols-[3rem_1fr_3rem] sm:gap-x-5">
+              <ul className="grid grid-cols-[2.5rem_1fr_2.5rem] gap-x-4 border-t border-border sm:grid-cols-[3rem_1fr_3rem] sm:gap-x-5">
               {items.map((item, i) => {
                 const isOpen = openIndex === i
                 const num = String(i + 1).padStart(2, '0')
